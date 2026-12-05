@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090f12">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Cyber Academy</title>
+<style>
+:root{--bg:#080e11;--panel:#111b20;--panel2:#17252b;--line:#26383f;--txt:#edf7f4;--muted:#9bb0ad;--green:#49e39a;--green2:#183f31;--yellow:#f2c66d;--red:#ff8c8c}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#122a2b 0,#080e11 48%);color:var(--txt);font:16px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+.app{max-width:760px;margin:auto;padding:env(safe-area-inset-top) 16px calc(28px + env(safe-area-inset-bottom))}
+header{padding:25px 4px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-size:12px;letter-spacing:3px;color:var(--green);font-weight:800}.brand b{display:block;color:var(--txt);font-size:24px;letter-spacing:1px;margin-top:4px}
+.pill{border:1px solid #315044;color:var(--green);border-radius:30px;padding:7px 11px;font-size:12px}
+h1{font-size:25px;margin:12px 0 6px}h2{font-size:19px;margin:0 0 12px}p{color:var(--muted);line-height:1.5;margin:6px 0}
+.hero,.card{background:linear-gradient(145deg,#142329,#0f191e);border:1px solid var(--line);border-radius:20px;padding:18px;margin:12px 0;box-shadow:0 12px 35px #0003}
+.hero{border-color:#285542}.hero p{max-width:520px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:16px}.stat{background:#0b1418;border:1px solid var(--line);padding:11px;border-radius:13px}.stat strong{display:block;font-size:22px;color:var(--green)}.stat span{font-size:11px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px;text-align:left;color:var(--txt);min-height:116px;cursor:pointer}.tile:active,button:active{transform:scale(.98)}.tile .ico{font-size:23px}.tile strong{display:block;margin:8px 0 3px}.tile small{color:var(--muted);line-height:1.35;display:block}
+button{font:inherit;cursor:pointer}.primary{background:var(--green);color:#062015;border:0;border-radius:12px;padding:12px 16px;font-weight:800}.secondary{background:#17272d;color:var(--txt);border:1px solid var(--line);border-radius:12px;padding:11px 14px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+nav{display:flex;gap:8px;position:sticky;bottom:8px;background:#0b1418ed;border:1px solid var(--line);padding:8px;border-radius:16px;backdrop-filter:blur(12px);margin-top:20px}
+nav button{flex:1;background:transparent;color:var(--muted);border:0;border-radius:10px;padding:10px 4px;font-size:12px}nav button.active{background:var(--green2);color:var(--green)}
+.view{display:none}.view.active{display:block}.back{color:var(--green);background:none;border:0;padding:8px 0 14px}
+.question{font-size:19px;line-height:1.4;margin:16px 0}.option{display:block;width:100%;text-align:left;background:#101c21;border:1px solid var(--line);color:var(--txt);padding:13px;border-radius:12px;margin:8px 0}.option.selected{border-color:var(--green);background:#17372c}.feedback{padding:12px;border-radius:12px;margin-top:12px;background:#17272d;color:var(--txt)}.good{border:1px solid #327b58}.bad{border:1px solid #855050}
+input{width:100%;background:#071014;border:1px solid #395058;border-radius:10px;padding:13px;color:var(--txt);font:16px ui-monospace,monospace;margin:8px 0}
+code{color:var(--green);background:#071014;padding:3px 6px;border-radius:6px}
+.progress{height:9px;background:#26363b;border-radius:20px;overflow:hidden;margin:9px 0}.progress i{display:block;height:100%;background:var(--green);width:0}
+.muted{color:var(--muted);font-size:13px}.tag{display:inline-block;color:var(--green);background:#153126;padding:5px 8px;border-radius:20px;font-size:11px;margin-bottom:8px}
+footer{text-align:center;color:#637976;font-size:11px;padding:18px}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body><main class="app">
+<header><div class="brand">YOUR PERSONAL TRAINING<b>CYBER ACADEMY</b></div><div class="pill">● TRYB TRENINGU</div></header>
+
+<section id="home" class="view active">
+<div class="hero"><span class="tag">MAŁE KROKI • DUŻY POSTĘP</span><h1>Witaj w Cyber Academy</h1><p>Wykorzystaj 5–10 minut wolnego czasu. Ćwicz spokojnie, bez presji i bez przeskakiwania podstaw.</p>
+<div class="stats"><div class="stat"><strong id="xp">0</strong><span>PUNKTY XP</span></div><div class="stat"><strong id="done">0</strong><span>ĆWICZENIA</span></div><div class="stat"><strong id="streak">0</strong><span>DNI TRENINGU</span></div></div></div>
+<h2>Wybierz trening</h2>
+<div class="grid">
+<button class="tile" onclick="openModule('terminal')"><span class="ico">⌨️</span><strong>Terminal Lab</strong><small>Komendy i foldery na Macu</small></button>
+<button class="tile" onclick="openModule('quiz')"><span class="ico">🧠</span><strong>Cyber Quiz</strong><small>Krótkie pytania IT</small></button>
+<button class="tile" onclick="openModule('network')"><span class="ico">🌐</span><strong>Network Lab</strong><small>IP, DNS i sieci</small></button>
+<button class="tile" onclick="openModule('linux')"><span class="ico">🐧</span><strong>Linux Lab</strong><small>Podstawowe pojęcia</small></button>
+<button class="tile" onclick="openModule('security')"><span class="ico">🛡️</span><strong>Ethical Hacking</strong><small>Bezpieczne podstawy</small></button>
+<button class="tile" onclick="openModule('ai')"><span class="ico">🤖</span><strong>AI Lab</strong><small>Praktyczne użycie AI</small></button>
+</div>
+<div class="card"><h2>Twoja zasada</h2><p>To dodatkowy trening do naszej ustalonej ścieżki nauki. Aplikacja nie zmienia numeracji ani programu 500 lekcji. Możesz ćwiczyć, kiedy chcesz — nawet przez 3 minuty.</p></div>
+</section>
+
+<section id="training" class="view">
+<button class="back" onclick="show('home')">← Strona główna</button>
+<div class="card"><span class="tag" id="moduleTag">TRENING</span><h2 id="moduleTitle">Ćwiczenie</h2><p id="moduleIntro"></p><div id="task"></div><div id="result"></div></div>
+</section>
+
+<section id="progress" class="view">
+<h1>Twój postęp</h1><div class="card"><h2>Poziom początkujący</h2><p>Zdobywaj XP, wykonując krótkie ćwiczenia.</p><div class="progress"><i id="bar"></i></div><p id="levelText" class="muted">0 / 100 XP do kolejnego poziomu</p></div>
+<div class="card"><h2>Historia treningu</h2><p id="history">Jeszcze nie wykonano ćwiczeń. Zacznij od Terminal Lab.</p><div class="actions"><button class="secondary" onclick="resetProgress()">Wyzeruj postęp</button></div></div>
+</section>
+
+<section id="about" class="view"><h1>O aplikacji</h1><div class="card"><h2>Cyber Academy</h2><p>Wersja treningowa 1.0. Ćwiczenia są krótkie i przeznaczone dla osoby początkującej.</p><p><b>Ważne:</b> ćwiczenia Terminal Lab są symulacjami — nie wykonują komend na Twoim MacBooku. Prawdziwe komendy ćwiczysz osobno w Terminalu, zgodnie z instrukcjami lekcji.</p><p>Postęp zapisuje się lokalnie w przeglądarce na tym urządzeniu. Wyczyścić dane przeglądarki = można utracić zapis.</p></div></section>
+
+<nav><button class="active" data-view="home" onclick="show('home')">⌂<br>Start</button><button data-view="progress" onclick="show('progress')">▥<br>Postęp</button><button data-view="about" onclick="show('about')">ⓘ<br>Info</button></nav>
+<footer>CYBER ACADEMY · Ucz się we własnym tempie</footer>
+</main>
+<script>
+const initial={xp:0,done:0,days:[],history:[]};
+let state;try{state=JSON.parse(localStorage.getItem('cyberAcademyProgress'))||initial}catch(e){state=initial}
+function save(){localStorage.setItem('cyberAcademyProgress',JSON.stringify(state));renderStats()}
+function renderStats(){document.getElementById('xp').textContent=state.xp;document.getElementById('done').textContent=state.done;document.getElementById('streak').textContent=state.days.length;document.getElementById('bar').style.width=(state.xp%100)+'%';document.getElementById('levelText').textContent=(state.xp%100)+' / 100 XP do kolejnego poziomu';document.getElementById('history').textContent=state.history.length?state.history.slice(-8).reverse().join(' · '):'Jeszcze nie wykonano ćwiczeń. Zacznij od Terminal Lab.'}
+function show(id){document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.view===id));if(id==='progress')renderStats();window.scrollTo(0,0)}
+const modules={
+terminal:{title:'Terminal Lab',intro:'Mini ćwiczenie: wybierz komendę, która tworzy nowy folder o nazwie Test.',tag:'MAC • TERMINAL',type:'choice',q:'Która komenda utworzy folder Test?',opts:['ls Test','mkdir Test','cd Test'],a:1,why:'mkdir oznacza make directory — utwórz folder. ls wyświetla zawartość, a cd zmienia katalog.'},
+quiz:{title:'Cyber Quiz',intro:'Jedno krótkie pytanie z podstaw IT.',tag:'PODSTAWY IT',type:'choice',q:'Do czego służy DNS?',opts:['Tłumaczy nazwy domen na adresy IP','Czyści pamięć komputera','Chroni ekran hasłem'],a:0,why:'DNS pomaga odnaleźć adres IP przypisany do nazwy domenowej, np. strony internetowej.'},
+network:{title:'Network Lab',intro:'Sprawdź, czy rozpoznajesz podstawowe pojęcia sieciowe.',tag:'SIECI • NETWORKING',type:'choice',q:'Czym jest adres IP?',opts:['Nazwą systemu operacyjnego','Adresem urządzenia w sieci','Rodzajem przeglądarki'],a:1,why:'Adres IP identyfikuje interfejs urządzenia w sieci i umożliwia przesyłanie danych.'},
+linux:{title:'Linux Lab',intro:'Poznaj jedną z podstawowych komend systemów Linux i macOS.',tag:'LINUX • TERMINAL',type:'choice',q:'Co zwykle wyświetla komenda pwd?',opts:['Bieżącą lokalizację (ścieżkę folderu)','Listę haseł','Adres strony WWW'],a:0,why:'pwd to print working directory — pokazuje, w jakim katalogu aktualnie jesteś.'},
+security:{title:'Ethical Hacking',intro:'Wybierz bezpieczne i odpowiedzialne działanie.',tag:'BEZPIECZEŃSTWO',type:'choice',q:'Masz zgodę właściciela na test bezpieczeństwa. Co robisz najpierw?',opts:['Ustalasz zakres i zasady testu','Skanujesz dowolne inne serwery','Publikujesz znalezione dane'],a:0,why:'Testy wykonuje się tylko w uzgodnionym zakresie, z odpowiednią zgodą i zasadami.'},
+ai:{title:'AI Lab',intro:'Ćwiczenie z dobrego zadawania pytań narzędziom AI.',tag:'SZTUCZNA INTELIGENCJA',type:'choice',q:'Który prompt najłatwiej da użyteczną odpowiedź?',opts:['„Powiedz coś o komputerach”','„Wyjaśnij początkującemu, czym jest DNS, podaj przykład i 3 pytania kontrolne”','„Zrób wszystko”'],a:1,why:'Dobry prompt określa temat, poziom odbiorcy i oczekiwany format odpowiedzi.'}
+};
+function openModule(key){const m=modules[key];document.getElementById('moduleTitle').textContent=m.title;document.getElementById('moduleIntro').textContent=m.intro;document.getElementById('moduleTag').textContent=m.tag;document.getElementById('result').innerHTML='';let html='<div class="question">'+m.q+'</div>';m.opts.forEach((o,i)=>html+=`<button class="option" onclick="answer('${key}',${i})">${String.fromCharCode(65+i)}. ${o}</button>`);document.getElementById('task').innerHTML=html;show('training')}
+function answer(key,i){const m=modules[key];const buttons=[...document.querySelectorAll('.option')];buttons.forEach((b,j)=>{b.disabled=true;if(j===m.a)b.classList.add('selected')});const ok=i===m.a;document.getElementById('result').innerHTML=`<div class="feedback ${ok?'good':'bad'}"><b>${ok?'Dobrze! +10 XP':'Jeszcze nie tym razem.'}</b><p>${m.why}</p><div class="actions"><button class="primary" onclick="finish('${key}',${ok})">Zakończ ćwiczenie</button><button class="secondary" onclick="openModule('${key}')">Spróbuj ponownie</button></div></div>`}
+function finish(key,ok){if(ok){state.xp+=10;state.done++;const d=new Date().toISOString().slice(0,10);if(!state.days.includes(d))state.days.push(d);state.history.push(modules[key].title+' ✓')}save();show('progress')}
+function resetProgress(){if(confirm('Czy na pewno wyzerować cały postęp?')){state={xp:0,done:0,days:[],history:[]};save()}}
+renderStats();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>

@@ -1,0 +1,10 @@
+{
+  "name": "Cyber Academy",
+  "short_name": "Cyber Academy",
+  "description": "Kieszonkowy trening IT i cybersecurity",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#080e11",
+  "theme_color": "#090f12",
+  "icons": []
+}
